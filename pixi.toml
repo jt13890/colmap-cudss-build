@@ -40,6 +40,12 @@ poselib = "*"
 faiss = "*"
 libfaiss = "*"
 gmp = "*"
+# COLMAP asks for OpenGL at configure time when CUDA is on
+libgl-devel = "*"
+libopengl-devel = "*"
+libglx-devel = "*"
+libglu = "*"
+glew = "*"
 
 [feature.build.dependencies]
 gxx_linux-64 = "14.*"
