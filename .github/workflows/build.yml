@@ -1,0 +1,31 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: prefix-dev/setup-pixi@v0.8.14
+        with:
+          pixi-version: v0.87.0
+          environments: build default
+          locked: true
+          cache: true
+      - name: Build
+        run: pixi run -e build bash build.sh
+      - name: Smoke test with the runtime-only environment
+        run: |
+          bash install.sh  # sanity: script parses and pixi resolves
+          "$HOME/colmap-cudss/bin/colmap" help | head -3
+        working-directory: dist/colmap-cudss
+      - name: Package
+        run: tar -C dist -czf colmap-cudss.tar.gz colmap-cudss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: colmap-cudss
+          path: colmap-cudss.tar.gz
+          compression-level: 0

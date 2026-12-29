@@ -1,0 +1,57 @@
+[workspace]
+name = "colmap-cudss"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+# lets the GPU packages resolve on a build machine without a GPU
+[system-requirements]
+cuda = "12.9"
+libc = { family = "glibc", version = "2.28" }
+
+# needed at run time (and to link against)
+[dependencies]
+cuda-version = "12.9.*"
+cuda-cudart-dev = "*"
+libcurand-dev = "*"
+libcublas-dev = "*"
+libcusolver-dev = "*"
+libcusparse-dev = "*"
+libcudss-dev = "*"
+cuda-nvrtc = "*"
+libboost-devel = "*"
+suitesparse = "*"
+eigen = "5.0.1.*"
+eigen-abi-devel = "*"
+glog = "*"
+gflags = "*"
+libabseil = "*"
+libabseil-tests = "*"
+libblas = "*"
+libcblas = "*"
+liblapack = "*"
+libopenimageio = "*"
+fmt = "*"
+flann = "*"
+vlfeat = "*"
+metis = "*"
+lz4-c = "*"
+sqlite = "*"
+poselib = "*"
+faiss = "*"
+libfaiss = "*"
+gmp = "*"
+
+[feature.build.dependencies]
+gxx_linux-64 = "14.*"
+gcc_linux-64 = "14.*"
+cuda-nvcc_linux-64 = "12.9.*"
+sysroot_linux-64 = "2.28.*"
+libgomp = "*"
+cmake = "*"
+ninja = "*"
+make = "*"
+pkgconf = "*"
+git = "*"
+
+[environments]
+build = ["build"]
